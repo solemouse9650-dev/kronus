@@ -2,7 +2,11 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="theme-color" content="#0a0a0a">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <title>KRONUS - Moda Con Presencia</title>
     <meta name="description" content="KRONUS - Moda con presencia. Tienda de indumentaria en Apóstoles, Misiones. Ropa urbana, casual y deportiva de calidad.">
     
@@ -205,6 +209,174 @@
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
             border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        /* Scroll reveal animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-30px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .reveal-left.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(30px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .reveal-right.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .reveal-scale {
+            opacity: 0;
+            transform: scale(0.9);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .reveal-scale.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+        
+        /* Staggered animation delays */
+        .stagger-1 { transition-delay: 0.1s; }
+        .stagger-2 { transition-delay: 0.2s; }
+        .stagger-3 { transition-delay: 0.3s; }
+        .stagger-4 { transition-delay: 0.4s; }
+        .stagger-5 { transition-delay: 0.5s; }
+        .stagger-6 { transition-delay: 0.6s; }
+        
+        /* Smooth parallax effect */
+        .parallax {
+            transition: transform 0.1s linear;
+        }
+        
+        /* Improved hover effects */
+        .hover-glow {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .hover-glow:hover {
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Smooth fade in for images */
+        .fade-in-image {
+            animation: fadeIn 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        /* Smooth slide up */
+        .slide-up-smooth {
+            animation: slideUp 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Responsive hardening (sin cambiar el diseño) */
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        img, video, iframe {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Mejorar manejo de touch en móviles */
+        * {
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+
+        /* Prevenir selección de texto accidental en elementos interactivos */
+        button, a, input, select, textarea {
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        input, select, textarea {
+            -webkit-user-select: text;
+            user-select: text;
+        }
+
+        /* Evita desbordes por textos largos */
+        .break-anywhere {
+            overflow-wrap: anywhere;
+            word-break: break-word;
+        }
+
+        /* Reduce luces/gradientes en pantallas muy chicas para evitar overflow */
+        @media (max-width: 420px) {
+            .gradient-light-1 {
+                width: 280px;
+                height: 280px;
+            }
+            .gradient-light-2 {
+                width: 240px;
+                height: 240px;
+            }
+        }
+
+        /* Optimización para pantallas muy pequeñas */
+        @media (max-width: 360px) {
+            .gradient-light-1,
+            .gradient-light-2 {
+                width: 200px;
+                height: 200px;
+            }
+        }
+
+        /* Prevenir zoom accidental en iOS */
+        input, select, textarea, button {
+            font-size: 16px;
+        }
+
+        @media (max-width: 420px) {
+            input, select, textarea, button {
+                font-size: 14px;
+            }
+        }
+
+        /* Safe areas para iPhone X y superiores */
+        @supports (padding: max(0px)) {
+            body {
+                padding-left: max(0px, env(safe-area-inset-left));
+                padding-right: max(0px, env(safe-area-inset-right));
+            }
+        }
+
+        /* Mejorar manejo de modales en pantallas pequeñas */
+        @media (max-width: 640px) {
+            .fixed.inset-0 {
+                padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+            }
+        }
+
+        /* Optimización para tablets */
+        @media (min-width: 768px) and (max-width: 1024px) {
+            html {
+                font-size: 15px;
+            }
         }
     </style>
 </head>
@@ -364,77 +536,45 @@
             ];
             
             return (
-                <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${isScrolled ? 'navbar-scrolled py-3 sm:py-4' : 'py-4 sm:py-6'}`}>
-                    <div className="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8">
+                <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${isScrolled ? 'navbar-scrolled py-2 sm:py-3 md:py-4' : 'py-3 sm:py-4 md:py-6'}`}>
+                    <div className="max-w-7xl mx-auto px-2 sm:px-3 md:px-4 lg:px-6 xl:px-8">
                         <div className="flex items-center justify-between">
-                            {/* Logo */}
-                            <a 
-                                href="#hero"
-                                className="text-lg sm:text-xl md:text-2xl font-bold tracking-tighter"
-                            >
-                                KRONUS
-                            </a>
-                            
-                            {/* Desktop Navigation */}
-                            <div className="hidden lg:flex items-center space-x-4 lg:space-x-6 xl:space-x-8">
+                            <a href="#hero" className="text-base sm:text-lg md:text-xl lg:text-2xl font-bold tracking-tighter">KRONUS</a>
+                            <div className="hidden lg:flex items-center space-x-3 sm:space-x-4 md:space-x-6 lg:space-x-6 xl:space-x-8">
                                 {navItems.map((item) => (
-                                    <a
-                                        key={item.name}
-                                        href={item.href}
-                                        className="text-xs sm:text-sm text-gray-300 hover:text-white transition-colors tracking-wide"
-                                    >
+                                    <a key={item.name} href={item.href} className="text-[10px] sm:text-xs md:text-sm text-gray-300 hover:text-white transition-colors tracking-wide">
                                         {item.name}
                                     </a>
                                 ))}
                             </div>
-                            
-                            {/* Cart, Wishlist & Mobile Menu */}
-                            <div className="flex items-center gap-2 sm:gap-3 md:gap-4">
-                                <button 
-                                    onClick={onOpenWishlist}
-                                    className="relative p-1.5 sm:p-2 text-white hover:text-gray-300 transition-colors"
-                                >
+                            <div className="flex items-center gap-1.5 sm:gap-2 md:gap-3 lg:gap-4">
+                                <button onClick={onOpenWishlist} className="relative p-1 sm:p-1.5 md:p-2 text-white hover:text-gray-300 transition-colors">
                                     <HeartIcon />
                                     {wishlistCount > 0 && (
-                                        <span className="absolute -top-0.5 -right-0.5 sm:-top-1 sm:-right-1 w-4 h-4 sm:w-5 sm:h-5 bg-white text-black text-[10px] sm:text-xs rounded-full flex items-center justify-center font-semibold">
+                                        <span className="absolute -top-0.5 -right-0.5 sm:-top-1 sm:-right-1 w-3.5 h-3.5 sm:w-4 sm:h-4 md:w-5 md:h-5 bg-white text-black text-[9px] sm:text-[10px] md:text-xs rounded-full flex items-center justify-center font-semibold">
                                             {wishlistCount}
                                         </span>
                                     )}
                                 </button>
-                                
-                                <button 
-                                    onClick={onOpenCart}
-                                    className="relative p-1.5 sm:p-2 text-white hover:text-gray-300 transition-colors"
-                                >
+                                <button onClick={onOpenCart} className="relative p-1 sm:p-1.5 md:p-2 text-white hover:text-gray-300 transition-colors">
                                     <ShoppingBagIcon />
                                     {cartCount > 0 && (
-                                        <span className="absolute -top-0.5 -right-0.5 sm:-top-1 sm:-right-1 w-4 h-4 sm:w-5 sm:h-5 bg-white text-black text-[10px] sm:text-xs rounded-full flex items-center justify-center font-semibold">
+                                        <span className="absolute -top-0.5 -right-0.5 sm:-top-1 sm:-right-1 w-3.5 h-3.5 sm:w-4 sm:h-4 md:w-5 md:h-5 bg-white text-black text-[9px] sm:text-[10px] md:text-xs rounded-full flex items-center justify-center font-semibold">
                                             {cartCount}
                                         </span>
                                     )}
                                 </button>
-                                
-                                <button 
-                                    className="lg:hidden text-white p-1.5 sm:p-2"
-                                    onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                                >
+                                <button className="lg:hidden text-white p-1 sm:p-1.5 md:p-2" onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}>
                                     {isMobileMenuOpen ? <XIcon /> : <MenuIcon />}
                                 </button>
                             </div>
                         </div>
                     </div>
-                    
-                    {/* Mobile Menu */}
                     {isMobileMenuOpen && (
-                        <div className="lg:hidden glass-dark mt-3 sm:mt-4 mx-3 sm:mx-4 md:mx-6 lg:mx-8 rounded-2xl overflow-hidden">
-                            <div className="p-4 sm:p-6 space-y-3 sm:space-y-4">
+                        <div className="lg:hidden glass-dark mt-2 sm:mt-3 md:mt-4 mx-2 sm:mx-3 md:mx-4 lg:mx-6 xl:mx-8 rounded-xl sm:rounded-2xl overflow-hidden">
+                            <div className="p-3 sm:p-4 md:p-6 space-y-2 sm:space-y-3 md:space-y-4">
                                 {navItems.map((item) => (
-                                    <a
-                                        key={item.name}
-                                        href={item.href}
-                                        onClick={() => setIsMobileMenuOpen(false)}
-                                        className="block text-gray-300 hover:text-white transition-colors text-sm sm:text-base py-2"
-                                    >
+                                    <a key={item.name} href={item.href} onClick={() => setIsMobileMenuOpen(false)} className="block text-gray-300 hover:text-white transition-colors text-xs sm:text-sm md:text-base py-1.5 sm:py-2">
                                         {item.name}
                                     </a>
                                 ))}
@@ -448,31 +588,31 @@
         // Hero Section
         const Hero = () => {
             return (
-                <section id="hero" className="relative h-screen flex items-center justify-center overflow-hidden bg-kronus-black">
+                <section id="hero" className="relative min-h-screen flex items-center justify-center overflow-hidden bg-kronus-black py-16 sm:py-0">
                     {/* Hero Content */}
-                    <div className="relative z-10 text-center px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-                        <div className="mb-4 sm:mb-6">
-                            <span className="text-xs sm:text-sm tracking-[0.2em] sm:tracking-[0.3em] text-gray-400 uppercase">
+                    <div className="relative z-10 text-center px-3 sm:px-4 md:px-6 lg:px-8 max-w-7xl mx-auto">
+                        <div className="mb-3 sm:mb-4 md:mb-6 slide-up-smooth">
+                            <span className="text-[10px] sm:text-xs tracking-[0.15em] sm:tracking-[0.2em] md:tracking-[0.3em] text-gray-400 uppercase">
                                 New Collection 2026
                             </span>
                         </div>
                         
-                        <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold tracking-tighter leading-none mb-2 sm:mb-4">
+                        <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tighter leading-none mb-2 sm:mb-3 md:mb-4 slide-up-smooth stagger-1">
                             <span className="text-gray-400">Moda.</span>
                         </h1>
                         
-                        <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold tracking-tighter leading-none mb-6 sm:mb-8 -mt-2 sm:-mt-4">
+                        <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tighter leading-none mb-4 sm:mb-6 md:mb-8 -mt-1 sm:-mt-2 md:-mt-4 slide-up-smooth stagger-2">
                             <span className="text-white">Con Presencia.</span>
                         </h1>
                         
-                        <p className="text-base sm:text-lg md:text-xl text-gray-400 max-w-2xl mx-auto mb-8 sm:mb-12 leading-relaxed px-4">
+                        <p className="text-sm sm:text-base md:text-lg lg:text-xl text-gray-400 max-w-2xl mx-auto mb-6 sm:mb-8 md:mb-12 leading-relaxed px-2 sm:px-4 slide-up-smooth stagger-3">
                             La elegancia urbana redefine tu estilo.
                         </p>
                         
-                        <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center px-4">
+                        <div className="flex flex-col sm:flex-row gap-2 sm:gap-3 md:gap-4 justify-center px-2 sm:px-4 slide-up-smooth stagger-4">
                             <a 
                                 href="#collections"
-                                className="px-6 sm:px-8 py-3 sm:py-4 bg-white text-black rounded-full font-medium text-sm sm:text-base hover:bg-gray-200 transition-colors"
+                                className="px-4 sm:px-6 md:px-8 py-2.5 sm:py-3 md:py-4 bg-white text-black rounded-full font-medium text-xs sm:text-sm md:text-base hover:bg-gray-200 transition-colors btn-premium"
                             >
                                 Ver Colección
                             </a>
@@ -480,7 +620,7 @@
                                 href="https://wa.me/543758524401"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="px-6 sm:px-8 py-3 sm:py-4 bg-gray-800 text-white rounded-full font-medium text-sm sm:text-base hover:bg-gray-700 transition-colors"
+                                className="px-4 sm:px-6 md:px-8 py-2.5 sm:py-3 md:py-4 bg-gray-800 text-white rounded-full font-medium text-xs sm:text-sm md:text-base hover:bg-gray-700 transition-colors btn-premium"
                             >
                                 WhatsApp
                             </a>
@@ -514,39 +654,39 @@
             ];
             
             return (
-                <section id="collections" className="py-12 sm:py-16 md:py-20 lg:py-24 px-3 sm:px-4 md:px-6 lg:px-8 relative">
+                <section id="collections" className="py-8 sm:py-12 md:py-16 lg:py-20 xl:py-24 px-2 sm:px-3 md:px-4 lg:px-6 xl:px-8 relative reveal">
                     <div className="gradient-light gradient-light-1"></div>
                     <div className="gradient-light gradient-light-2"></div>
                     
                     <div className="max-w-7xl mx-auto relative z-10">
-                        <div className="text-center mb-8 sm:mb-12 md:mb-16">
-                            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight mb-3 sm:mb-4">
+                        <div className="text-center mb-6 sm:mb-8 md:mb-12 lg:mb-16">
+                            <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-bold tracking-tight mb-2 sm:mb-3 md:mb-4">
                                 Colecciones
                             </h2>
-                            <p className="text-gray-400 max-w-2xl mx-auto text-xs sm:text-sm md:text-base">
+                            <p className="text-gray-400 max-w-2xl mx-auto text-[10px] sm:text-xs md:text-sm lg:text-base">
                                 Descubre nuestras colecciones diseñadas para cada estilo y ocasión.
                             </p>
                         </div>
                         
-                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4 md:gap-6">
-                            {collections.map((collection) => (
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2 sm:gap-3 md:gap-4 lg:gap-6 xl:gap-8">
+                            {collections.map((collection, index) => (
                                 <a
                                     key={collection.name}
                                     href={collection.href}
-                                    className="group relative aspect-[3/4] rounded-xl sm:rounded-2xl lg:rounded-3xl overflow-hidden card-lift"
+                                    className={`group relative aspect-[3/4] rounded-lg sm:rounded-xl md:rounded-2xl lg:rounded-3xl overflow-hidden card-lift reveal-scale stagger-${index + 1}`}
                                 >
                                     <div className="img-zoom-container w-full h-full">
                                         <img 
                                             src={collection.image} 
                                             alt={collection.name}
                                             loading="lazy"
-                                            className="w-full h-full object-cover"
+                                            className="w-full h-full object-cover fade-in-image"
                                         />
                                     </div>
                                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
-                                    <div className="absolute bottom-0 left-0 right-0 p-3 sm:p-4 md:p-6">
-                                        <h3 className="text-lg sm:text-xl md:text-2xl font-bold mb-1 sm:mb-2">{collection.name}</h3>
-                                        <span className="text-xs sm:text-sm text-gray-400 flex items-center gap-1 sm:gap-2">
+                                    <div className="absolute bottom-0 left-0 right-0 p-2 sm:p-3 md:p-4 lg:p-6">
+                                        <h3 className="text-base sm:text-lg md:text-xl lg:text-2xl font-bold mb-1 sm:mb-2">{collection.name}</h3>
+                                        <span className="text-[10px] sm:text-xs md:text-sm text-gray-400 flex items-center gap-1 sm:gap-2">
                                             Explorar
                                             <ChevronRightIcon />
                                         </span>
@@ -592,42 +732,25 @@
                                         <p className="text-gray-400 text-sm sm:text-base">Tu carrito está vacío</p>
                                     </div>
                                 ) : (
-                                    <div className="space-y-3 sm:space-y-4">
+                                    <div className="space-y-2 sm:space-y-3 md:space-y-4">
                                         {cart.map((item) => (
-                                            <div
-                                                key={item.id}
-                                                className="flex gap-3 sm:gap-4 p-3 sm:p-4 bg-white/5 rounded-xl sm:rounded-2xl"
-                                            >
-                                                <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-lg sm:rounded-xl overflow-hidden flex-shrink-0">
-                                                    <img 
-                                                        src={item.image} 
-                                                        alt={item.name}
-                                                        loading="lazy"
-                                                        className="w-full h-full object-cover"
-                                                    />
+                                            <div key={item.id} className="flex gap-2 sm:gap-3 md:gap-4 p-2 sm:p-3 md:p-4 bg-white/5 rounded-lg sm:rounded-xl md:rounded-2xl">
+                                                <div className="w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-20 rounded-md sm:rounded-lg md:rounded-xl overflow-hidden flex-shrink-0">
+                                                    <img src={item.image} alt={item.name} loading="lazy" className="w-full h-full object-cover" />
                                                 </div>
                                                 <div className="flex-1 min-w-0">
-                                                    <h3 className="font-semibold text-sm sm:text-base mb-1 truncate">{item.name}</h3>
-                                                    <p className="text-gray-400 text-xs sm:text-sm mb-1">{item.price}</p>
-                                                    {item.size && <p className="text-gray-500 text-[10px] sm:text-xs">Talla: {item.size}</p>}
-                                                    <div className="flex items-center gap-2 sm:gap-3 mt-2">
-                                                        <button 
-                                                            onClick={() => onUpdateQuantity(item.id, -1)}
-                                                            className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors"
-                                                        >
+                                                    <h3 className="font-semibold text-xs sm:text-sm md:text-base mb-0.5 sm:mb-1 truncate">{item.name}</h3>
+                                                    <p className="text-gray-400 text-[10px] sm:text-xs md:text-sm mb-0.5 sm:mb-1">{item.price}</p>
+                                                    {item.size && <p className="text-gray-500 text-[9px] sm:text-[10px] md:text-xs">Talla: {item.size}</p>}
+                                                    <div className="flex items-center gap-1.5 sm:gap-2 md:gap-3 mt-1.5 sm:mt-2">
+                                                        <button onClick={() => onUpdateQuantity(item.id, -1)} className="w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors">
                                                             <MinusIcon />
                                                         </button>
-                                                        <span className="font-semibold text-sm sm:text-base">{item.quantity}</span>
-                                                        <button 
-                                                            onClick={() => onUpdateQuantity(item.id, 1)}
-                                                            className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors"
-                                                        >
+                                                        <span className="font-semibold text-xs sm:text-sm md:text-base">{item.quantity}</span>
+                                                        <button onClick={() => onUpdateQuantity(item.id, 1)} className="w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors">
                                                             <PlusIcon />
                                                         </button>
-                                                        <button 
-                                                            onClick={() => onRemove(item.id)}
-                                                            className="ml-auto p-1.5 sm:p-2 hover:bg-red-500/20 rounded-full transition-colors text-red-400"
-                                                        >
+                                                        <button onClick={() => onRemove(item.id)} className="ml-auto p-1 sm:p-1.5 md:p-2 hover:bg-red-500/20 rounded-full transition-colors text-red-400">
                                                             <TrashIcon />
                                                         </button>
                                                     </div>
@@ -640,18 +763,15 @@
                             
                             {/* Footer */}
                             {cart.length > 0 && (
-                                <div className="p-4 sm:p-6 border-t border-white/10">
-                                    <div className="flex justify-between items-center mb-3 sm:mb-4">
-                                        <span className="text-gray-400 text-sm sm:text-base">Total</span>
-                                        <span className="text-xl sm:text-2xl font-bold">${cartTotal.toLocaleString('es-AR')}</span>
+                                <div className="p-3 sm:p-4 md:p-6 border-t border-white/10">
+                                    <div className="flex justify-between items-center mb-3 sm:mb-4 md:mb-6">
+                                        <span className="text-gray-400 text-xs sm:text-sm md:text-base">Total</span>
+                                        <span className="text-lg sm:text-xl md:text-2xl font-bold">${cartTotal.toLocaleString('es-AR')}</span>
                                     </div>
-                                    <button 
-                                        onClick={onCheckout}
-                                        className="w-full py-3 sm:py-4 bg-green-600 hover:bg-green-700 rounded-full font-medium text-sm sm:text-base transition-colors flex items-center justify-center gap-2"
-                                    >
-                                        Pedir por WhatsApp
+                                    <a href="https://wa.me/543758524401" target="_blank" rel="noopener noreferrer" className="w-full py-2 sm:py-2.5 md:py-3 lg:py-4 bg-green-600 hover:bg-green-700 rounded-full font-medium text-center flex items-center justify-center gap-1.5 sm:gap-2 text-[10px] sm:text-xs md:text-sm lg:text-base">
+                                        Comprar por WhatsApp
                                         <ArrowRightIcon />
-                                    </button>
+                                    </a>
                                 </div>
                             )}
                         </div>
@@ -665,57 +785,37 @@
             return (
                 <>
                     {isOpen && (
-                        <div
-                            onClick={onClose}
-                            className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50"
-                        />
+                        <div onClick={onClose} className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50" />
                     )}
                     <div className={`fixed right-0 top-0 h-full w-full sm:max-w-md bg-kronus-dark z-50 shadow-2xl transition-transform ${isOpen ? 'translate-x-0' : 'translate-x-full'}`}>
                         <div className="flex flex-col h-full">
-                            {/* Header */}
-                            <div className="flex items-center justify-between p-4 sm:p-6 border-b border-white/10">
-                                <h2 className="text-xl sm:text-2xl font-bold">Lista de Deseos</h2>
-                                <button onClick={onClose} className="p-1.5 sm:p-2 hover:bg-white/10 rounded-full transition-colors">
+                            <div className="flex items-center justify-between p-3 sm:p-4 md:p-6 border-b border-white/10">
+                                <h2 className="text-lg sm:text-xl md:text-2xl font-bold">Lista de Deseos</h2>
+                                <button onClick={onClose} className="p-1 sm:p-1.5 md:p-2 hover:bg-white/10 rounded-full transition-colors">
                                     <XCircleIcon />
                                 </button>
                             </div>
-                            
-                            {/* Wishlist Items */}
-                            <div className="flex-1 overflow-y-auto p-4 sm:p-6">
+                            <div className="flex-1 overflow-y-auto p-3 sm:p-4 md:p-6">
                                 {wishlist.length === 0 ? (
-                                    <div className="text-center py-8 sm:py-12">
+                                    <div className="text-center py-6 sm:py-8 md:py-12">
                                         <HeartIcon />
-                                        <p className="text-gray-400 text-sm sm:text-base">Tu lista de deseos está vacía</p>
+                                        <p className="text-gray-400 text-xs sm:text-sm md:text-base">Tu lista de deseos está vacía</p>
                                     </div>
                                 ) : (
-                                    <div className="space-y-3 sm:space-y-4">
+                                    <div className="space-y-2 sm:space-y-3 md:space-y-4">
                                         {wishlist.map((item) => (
-                                            <div
-                                                key={item.id}
-                                                className="flex gap-3 sm:gap-4 p-3 sm:p-4 bg-white/5 rounded-xl sm:rounded-2xl"
-                                            >
-                                                <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-lg sm:rounded-xl overflow-hidden flex-shrink-0">
-                                                    <img 
-                                                        src={item.image} 
-                                                        alt={item.name}
-                                                        loading="lazy"
-                                                        className="w-full h-full object-cover"
-                                                    />
+                                            <div key={item.id} className="flex gap-2 sm:gap-3 md:gap-4 p-2 sm:p-3 md:p-4 bg-white/5 rounded-lg sm:rounded-xl md:rounded-2xl">
+                                                <div className="w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-20 rounded-md sm:rounded-lg md:rounded-xl overflow-hidden flex-shrink-0">
+                                                    <img src={item.image} alt={item.name} loading="lazy" className="w-full h-full object-cover" />
                                                 </div>
                                                 <div className="flex-1 min-w-0">
-                                                    <h3 className="font-semibold text-sm sm:text-base mb-1 truncate">{item.name}</h3>
-                                                    <p className="text-gray-400 text-xs sm:text-sm mb-2">{item.price}</p>
-                                                    <div className="flex items-center gap-2">
-                                                        <button 
-                                                            onClick={() => onAddToCart(item)}
-                                                            className="px-2 sm:px-3 py-1 bg-white text-black rounded-full text-xs sm:text-sm font-medium hover:bg-gray-200 transition-colors"
-                                                        >
+                                                    <h3 className="font-semibold text-xs sm:text-sm md:text-base mb-0.5 sm:mb-1 truncate">{item.name}</h3>
+                                                    <p className="text-gray-400 text-[10px] sm:text-xs md:text-sm mb-1.5 sm:mb-2">{item.price}</p>
+                                                    <div className="flex items-center gap-1.5 sm:gap-2">
+                                                        <button onClick={() => onAddToCart(item)} className="px-1.5 sm:px-2 md:px-3 py-1 bg-white text-black rounded-full text-[10px] sm:text-xs md:text-sm font-medium hover:bg-gray-200 transition-colors">
                                                             Agregar al carrito
                                                         </button>
-                                                        <button 
-                                                            onClick={() => onRemove(item.id)}
-                                                            className="p-1.5 sm:p-2 hover:bg-red-500/20 rounded-full transition-colors text-red-400"
-                                                        >
+                                                        <button onClick={() => onRemove(item.id)} className="p-1 sm:p-1.5 md:p-2 hover:bg-red-500/20 rounded-full transition-colors text-red-400">
                                                             <TrashIcon />
                                                         </button>
                                                     </div>
@@ -740,37 +840,24 @@
             return (
                 <>
                     {isOpen && (
-                        <div
-                            onClick={onClose}
-                            className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50"
-                        />
+                        <div onClick={onClose} className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50" />
                     )}
-                    <div className={`fixed inset-0 flex items-center justify-center z-50 p-3 sm:p-4 ${isOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}>
-                        <div className="bg-kronus-dark rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-8 max-w-md w-full border border-white/10">
-                            <h3 className="text-lg sm:text-xl md:text-2xl font-bold mb-3 sm:mb-4">Selecciona tu talla</h3>
-                            <p className="text-gray-400 text-sm sm:text-base mb-4 sm:mb-6">{product.name}</p>
-                            
-                            <div className="grid grid-cols-3 sm:grid-cols-4 gap-2 sm:gap-3 mb-4 sm:mb-6">
+                    <div className={`fixed inset-0 flex items-center justify-center z-50 p-2 sm:p-3 md:p-4 ${isOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}>
+                        <div className="bg-kronus-dark rounded-xl sm:rounded-2xl md:rounded-3xl p-3 sm:p-4 md:p-6 lg:p-8 max-w-md w-full border border-white/10">
+                            <h3 className="text-base sm:text-lg md:text-xl lg:text-2xl font-bold mb-2 sm:mb-3 md:mb-4">Selecciona tu talla</h3>
+                            <p className="text-gray-400 text-xs sm:text-sm md:text-base mb-3 sm:mb-4 md:mb-6">{product.name}</p>
+                            <div className="grid grid-cols-3 sm:grid-cols-4 gap-1.5 sm:gap-2 md:gap-3 mb-3 sm:mb-4 md:mb-6">
                                 {product.sizes.map((size) => (
-                                    <button
-                                        key={size}
-                                        onClick={() => setSelectedSize(size)}
-                                        className={`py-2 sm:py-3 rounded-xl font-medium text-sm sm:text-base transition-colors ${
-                                            selectedSize === size
-                                                ? 'bg-white text-black'
-                                                : 'bg-white/10 text-white hover:bg-white/20'
-                                        }`}
-                                    >
+                                    <button key={size} onClick={() => setSelectedSize(size)} className={`py-1.5 sm:py-2 md:py-3 rounded-lg sm:rounded-xl font-medium text-[10px] sm:text-xs md:text-sm lg:text-base transition-colors ${
+                                        selectedSize === size
+                                            ? 'bg-white text-black'
+                                            : 'bg-white/10 text-white hover:bg-white/20'
+                                    }`}>
                                         {size}
                                     </button>
                                 ))}
                             </div>
-                            
-                            <button
-                                onClick={() => selectedSize && onConfirm(product, selectedSize)}
-                                disabled={!selectedSize}
-                                className="w-full py-3 sm:py-4 bg-white text-black rounded-full font-medium text-sm sm:text-base transition-colors disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-200"
-                            >
+                            <button onClick={() => selectedSize && onConfirm(product, selectedSize)} disabled={!selectedSize} className="w-full py-2 sm:py-2.5 md:py-3 lg:py-4 bg-white text-black rounded-full font-medium text-[10px] sm:text-xs md:text-sm lg:text-base transition-colors disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-200">
                                 Agregar al carrito
                             </button>
                         </div>
@@ -819,54 +906,34 @@
             const [selectedProduct, setSelectedProduct] = useState(null);
             
             return (
-                <section id="products" className="py-12 sm:py-16 md:py-20 lg:py-24 px-3 sm:px-4 md:px-6 lg:px-8 bg-kronus-dark/50">
+                <section id="products" className="py-8 sm:py-12 md:py-16 lg:py-20 xl:py-24 px-2 sm:px-3 md:px-4 lg:px-6 xl:px-8 bg-kronus-dark/50">
                     <div className="max-w-7xl mx-auto">
-                        <div className="text-center mb-8 sm:mb-12 md:mb-16">
-                            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight mb-3 sm:mb-4">
+                        <div className="text-center mb-6 sm:mb-8 md:mb-12 lg:mb-16">
+                            <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-bold tracking-tight mb-2 sm:mb-3 md:mb-4">
                                 Más Vendidos
                             </h2>
-                            <p className="text-gray-400 max-w-2xl mx-auto text-xs sm:text-sm md:text-base">
+                            <p className="text-gray-400 max-w-2xl mx-auto text-[10px] sm:text-xs md:text-sm lg:text-base">
                                 Los favoritos de nuestros clientes. Piezas que definen tendencias.
                             </p>
                         </div>
                         
-                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4 md:gap-6 lg:gap-8">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2 sm:gap-3 md:gap-4 lg:gap-6 xl:gap-8">
                             {products.map((product) => {
                                 const isInWishlist = wishlist.some(item => item.id === product.id);
                                 return (
-                                    <div
-                                        key={product.id}
-                                        className="group"
-                                    >
-                                        <div className="relative aspect-[3/4] rounded-xl sm:rounded-2xl lg:rounded-3xl overflow-hidden mb-3 sm:mb-4 card-lift">
+                                    <div key={product.id} className="group">
+                                        <div className="relative aspect-[3/4] rounded-lg sm:rounded-xl md:rounded-2xl lg:rounded-3xl overflow-hidden mb-2 sm:mb-3 md:mb-4 card-lift">
                                             <div className="img-zoom-container w-full h-full">
-                                                <img 
-                                                    src={product.image} 
-                                                    alt={product.name}
-                                                    loading="lazy"
-                                                    className="w-full h-full object-cover"
-                                                />
+                                                <img src={product.image} alt={product.name} loading="lazy" className="w-full h-full object-cover" />
                                             </div>
-                                            <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2 sm:gap-3 md:gap-4">
-                                                <button 
-                                                    onClick={() => setSelectedProduct(product)}
-                                                    className="w-9 h-9 sm:w-10 sm:h-10 md:w-12 md:h-12 rounded-full bg-white text-black flex items-center justify-center hover:bg-gray-200 transition-colors"
-                                                >
-                                                    <ShoppingBagIcon />
-                                                </button>
-                                                <button 
-                                                    onClick={() => onAddToWishlist(product)}
-                                                    className="w-9 h-9 sm:w-10 sm:h-10 md:w-12 md:h-12 rounded-full bg-white/20 backdrop-blur text-white flex items-center justify-center hover:bg-white/30 transition-colors"
-                                                >
-                                                    {isInWishlist ? <HeartFilledIcon /> : <HeartIcon />}
-                                                </button>
+                                            <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-1.5 sm:gap-2 md:gap-3 lg:gap-4">
+                                                <button onClick={() => setSelectedProduct(product)} className="w-8 h-8 sm:w-9 sm:h-9 md:w-10 md:h-10 lg:w-12 lg:h-12 rounded-full bg-white text-black flex items-center justify-center hover:bg-gray-200 transition-colors"><ShoppingBagIcon /></button>
+                                                <button onClick={() => onAddToWishlist(product)} className="w-8 h-8 sm:w-9 sm:h-9 md:w-10 md:h-10 lg:w-12 lg:h-12 rounded-full bg-white/20 backdrop-blur text-white flex items-center justify-center hover:bg-white/30 transition-colors">{isInWishlist ? <HeartFilledIcon /> : <HeartIcon />}</button>
                                             </div>
-                                            <span className="absolute top-3 sm:top-4 left-3 sm:left-4 px-2 sm:px-3 py-1 bg-white/10 backdrop-blur rounded-full text-xs">
-                                                {product.category}
-                                            </span>
+                                            <span className="absolute top-2 sm:top-3 md:top-4 left-2 sm:left-3 md:left-4 px-1.5 sm:px-2 md:px-3 py-0.5 sm:py-1 bg-white/10 backdrop-blur rounded-full text-[10px] sm:text-xs">{product.category}</span>
                                         </div>
-                                        <h3 className="font-semibold text-sm sm:text-base md:text-lg mb-1">{product.name}</h3>
-                                        <p className="text-gray-400 text-xs sm:text-sm md:text-base">{product.price}</p>
+                                        <h3 className="font-semibold text-xs sm:text-sm md:text-base lg:text-lg mb-0.5 sm:mb-1">{product.name}</h3>
+                                        <p className="text-gray-400 text-[10px] sm:text-xs md:text-sm lg:text-base">{product.price}</p>
                                     </div>
                                 );
                             })}
@@ -888,13 +955,13 @@
         // Brand Experience
         const BrandExperience = () => {
             return (
-                <section className="py-12 sm:py-16 md:py-20 lg:py-24 px-3 sm:px-4 md:px-6 lg:px-8 relative overflow-hidden">
+                <section className="py-8 sm:py-12 md:py-16 lg:py-20 xl:py-24 px-2 sm:px-3 md:px-4 lg:px-6 xl:px-8 relative">
                     <div className="gradient-light gradient-light-1"></div>
                     
                     <div className="max-w-7xl mx-auto relative z-10">
-                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 md:gap-12 lg:gap-16 items-center">
+                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 md:gap-8 lg:gap-12 xl:gap-16 items-center">
                             <div className="relative">
-                                <div className="aspect-[4/5] rounded-xl sm:rounded-2xl lg:rounded-3xl overflow-hidden">
+                                <div className="aspect-[4/5] rounded-lg sm:rounded-xl md:rounded-2xl lg:rounded-3xl overflow-hidden">
                                     <img 
                                         src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=400&q=60"
                                         alt="Brand Experience"
@@ -902,43 +969,40 @@
                                         className="w-full h-full object-cover"
                                     />
                                 </div>
-                                <div className="absolute -bottom-3 sm:-bottom-6 md:-bottom-8 -right-3 sm:-right-6 md:-right-8 w-24 h-24 sm:w-32 sm:h-32 md:w-48 md:h-48 rounded-xl sm:rounded-2xl md:rounded-3xl overflow-hidden glass-dark p-2 sm:p-3 md:p-4 hidden sm:block">
+                                <div className="absolute -bottom-2 sm:-bottom-3 md:-bottom-6 lg:-bottom-8 -right-2 sm:-right-3 md:-right-6 lg:-right-8 w-16 h-16 sm:w-20 sm:h-20 md:w-32 md:h-32 lg:w-48 lg:h-48 rounded-lg sm:rounded-xl md:rounded-2xl lg:rounded-3xl overflow-hidden glass-dark p-1.5 sm:p-2 md:p-3 lg:p-4 hidden sm:block">
                                     <img 
                                         src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=200&q=60"
                                         alt="Detail"
                                         loading="lazy"
-                                        className="w-full h-full object-cover rounded-lg sm:rounded-xl md:rounded-2xl"
+                                        className="w-full h-full object-cover rounded-md sm:rounded-lg md:rounded-xl lg:rounded-2xl"
                                     />
                                 </div>
                             </div>
                             
                             <div>
-                                <span className="text-[10px] sm:text-xs tracking-[0.15em] sm:tracking-[0.2em] text-gray-400 uppercase mb-2 sm:mb-3 md:mb-4 block">
+                                <span className="text-[9px] sm:text-[10px] md:text-xs tracking-[0.1em] sm:tracking-[0.15em] md:tracking-[0.2em] text-gray-400 uppercase mb-1.5 sm:mb-2 md:mb-3 lg:mb-4 block">
                                     Nuestra Esencia
                                 </span>
-                                <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight mb-3 sm:mb-4 md:mb-6">
+                                <h2 className="text-lg sm:text-xl md:text-2xl lg:text-3xl xl:text-4xl font-bold tracking-tight mb-2 sm:mb-3 md:mb-4 lg:mb-6">
                                     Calidad que se siente
                                 </h2>
-                                <p className="text-gray-400 text-sm sm:text-base md:text-lg mb-4 sm:mb-6 md:mb-8 leading-relaxed">
+                                <p className="text-gray-400 text-xs sm:text-sm md:text-base lg:text-lg mb-3 sm:mb-4 md:mb-6 lg:mb-8 leading-relaxed">
                                     En KRONUS, cada prenda cuenta una historia. Combinamos materiales premium 
                                     con diseño contemporáneo para crear piezas que trascienden temporadas.
                                 </p>
                                 
-                                <div className="space-y-3 sm:space-y-4 md:space-y-6">
+                                <div className="space-y-2 sm:space-y-3 md:space-y-4 lg:space-y-6">
                                     {[
                                         { title: 'Materiales Premium', desc: 'Telas seleccionadas por su calidad y durabilidad' },
                                         { title: 'Diseño Urbano', desc: 'Estilo contemporáneo con identidad local' },
                                         { title: 'Confort Total', desc: 'Prendas pensadas para tu día a día' },
                                     ].map((feature, index) => (
-                                        <div
-                                            key={index}
-                                            className="flex gap-2 sm:gap-3 md:gap-4"
-                                        >
-                                            <div className="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 rounded-full bg-white/10 flex items-center justify-center flex-shrink-0">
-                                                <span className="text-sm sm:text-base md:text-lg lg:text-xl font-bold">{index + 1}</span>
+                                        <div key={index} className="flex gap-1.5 sm:gap-2 md:gap-3 lg:gap-4">
+                                            <div className="w-6 h-6 sm:w-8 sm:h-8 md:w-10 md:h-10 lg:w-12 lg:h-12 rounded-full bg-white/10 flex items-center justify-center flex-shrink-0">
+                                                <span className="text-xs sm:text-sm md:text-base lg:text-lg xl:text-xl font-bold">{index + 1}</span>
                                             </div>
                                             <div>
-                                                <h3 className="font-semibold text-sm sm:text-base md:text-lg mb-1">{feature.title}</h3>
+                                                <h3 className="font-semibold text-xs sm:text-sm md:text-base lg:text-lg mb-0.5 sm:mb-1">{feature.title}</h3>
                                                 <p className="text-gray-400 text-xs sm:text-sm md:text-base">{feature.desc}</p>
                                             </div>
                                         </div>
@@ -969,37 +1033,29 @@
             ];
             
             return (
-                <section className="py-12 sm:py-16 md:py-20 lg:py-24 px-3 sm:px-4 md:px-6 lg:px-8">
+                <section className="py-8 sm:py-12 md:py-16 lg:py-20 xl:py-24 px-2 sm:px-3 md:px-4 lg:px-6 xl:px-8">
                     <div className="max-w-7xl mx-auto">
-                        <div className="text-center mb-8 sm:mb-12 md:mb-16">
-                            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight mb-3 sm:mb-4">
+                        <div className="text-center mb-6 sm:mb-8 md:mb-12 lg:mb-16">
+                            <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-bold tracking-tight mb-2 sm:mb-3 md:mb-4">
                                 Promociones
                             </h2>
-                            <p className="text-gray-400 max-w-2xl mx-auto text-xs sm:text-sm md:text-base">
+                            <p className="text-gray-400 max-w-2xl mx-auto text-[10px] sm:text-xs md:text-sm lg:text-base">
                                 Aprovecha nuestras ofertas exclusivas.
                             </p>
                         </div>
                         
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 md:gap-6 lg:gap-8">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3 md:gap-4 lg:gap-6 xl:gap-8">
                             {promotions.map((promo) => (
-                                <div
-                                    key={promo.title}
-                                    className="group relative aspect-[16/9] sm:aspect-[2/1] rounded-2xl sm:rounded-3xl overflow-hidden card-lift"
-                                >
-                                    <img 
-                                        src={promo.image} 
-                                        alt={promo.title}
-                                        loading="lazy"
-                                        className="w-full h-full object-cover"
-                                    />
+                                <div key={promo.title} className="group relative aspect-[16/9] sm:aspect-[2/1] rounded-lg sm:rounded-xl md:rounded-2xl lg:rounded-3xl overflow-hidden card-lift">
+                                    <img src={promo.image} alt={promo.title} loading="lazy" className="w-full h-full object-cover" />
                                     <div className={`absolute inset-0 bg-gradient-to-r ${promo.color} to-transparent`}></div>
                                     <div className="absolute inset-0 bg-black/30 group-hover:bg-black/40 transition-colors"></div>
-                                    <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-6 md:p-8">
-                                        <span className="text-xs sm:text-sm tracking-wider text-gray-300 uppercase mb-1 sm:mb-2 block">
+                                    <div className="absolute bottom-0 left-0 right-0 p-2 sm:p-3 md:p-4 lg:p-6 xl:p-8">
+                                        <span className="text-[10px] sm:text-xs md:text-sm tracking-wider text-gray-300 uppercase mb-0.5 sm:mb-1 md:mb-2 block">
                                             Oferta Especial
                                         </span>
-                                        <h3 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold mb-1 sm:mb-2">{promo.title}</h3>
-                                        <p className="text-base sm:text-lg md:text-xl text-gray-300">{promo.subtitle}</p>
+                                        <h3 className="text-base sm:text-lg md:text-xl lg:text-2xl xl:text-3xl font-bold mb-0.5 sm:mb-1 md:mb-2">{promo.title}</h3>
+                                        <p className="text-gray-300 text-[10px] sm:text-xs md:text-sm lg:text-base">{promo.subtitle}</p>
                                     </div>
                                 </div>
                             ))}
@@ -1030,29 +1086,26 @@
             ];
             
             return (
-                <section className="py-12 sm:py-16 md:py-20 lg:py-24 px-3 sm:px-4 md:px-6 lg:px-8 bg-kronus-dark/50">
+                <section className="py-8 sm:py-12 md:py-16 lg:py-20 xl:py-24 px-2 sm:px-3 md:px-4 lg:px-6 xl:px-8 bg-kronus-dark/50">
                     <div className="max-w-7xl mx-auto">
-                        <div className="text-center mb-8 sm:mb-12 md:mb-16">
-                            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight mb-3 sm:mb-4">
+                        <div className="text-center mb-6 sm:mb-8 md:mb-12 lg:mb-16">
+                            <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-bold tracking-tight mb-2 sm:mb-3 md:mb-4">
                                 Lo que dicen nuestros clientes
                             </h2>
                         </div>
                         
-                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 md:gap-6 lg:gap-8">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-3 md:gap-4 lg:gap-6 xl:gap-8">
                             {testimonials.map((testimonial) => (
-                                <div
-                                    key={testimonial.name}
-                                    className="glass rounded-xl sm:rounded-2xl lg:rounded-3xl p-4 sm:p-6 md:p-8 card-lift"
-                                >
-                                    <div className="flex gap-0.5 sm:gap-1 mb-2 sm:mb-3 md:mb-4">
+                                <div key={testimonial.name} className="glass rounded-lg sm:rounded-xl md:rounded-2xl lg:rounded-3xl p-3 sm:p-4 md:p-6 lg:p-8 card-lift">
+                                    <div className="flex gap-0.5 sm:gap-1 mb-1.5 sm:mb-2 md:mb-3 lg:mb-4">
                                         {[...Array(testimonial.rating)].map((_, i) => (
-                                            <StarIcon key={i} className="fill-yellow-400 text-yellow-400 w-3 h-3 sm:w-4 sm:h-4 md:w-5 md:h-5" />
+                                            <StarIcon key={i} className="fill-yellow-400 text-yellow-400 w-2.5 h-2.5 sm:w-3 sm:h-3 md:w-4 md:h-4 lg:w-5 lg:h-5" />
                                         ))}
                                     </div>
-                                    <p className="text-gray-300 mb-3 sm:mb-4 md:mb-6 leading-relaxed text-xs sm:text-sm md:text-base">
+                                    <p className="text-gray-300 mb-2 sm:mb-3 md:mb-4 lg:mb-6 leading-relaxed text-[10px] sm:text-xs md:text-sm lg:text-base">
                                         "{testimonial.text}"
                                     </p>
-                                    <p className="font-semibold text-xs sm:text-sm md:text-base">{testimonial.name}</p>
+                                    <p className="font-semibold text-[10px] sm:text-xs md:text-sm lg:text-base">{testimonial.name}</p>
                                 </div>
                             ))}
                         </div>
@@ -1073,39 +1126,34 @@
             ];
             
             return (
-                <section className="py-12 sm:py-16 md:py-20 lg:py-24 px-3 sm:px-4 md:px-6 lg:px-8">
+                <section className="py-8 sm:py-12 md:py-16 lg:py-20 xl:py-24 px-2 sm:px-3 md:px-4 lg:px-6 xl:px-8">
                     <div className="max-w-7xl mx-auto">
-                        <div className="text-center mb-8 sm:mb-12 md:mb-16">
-                            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight mb-3 sm:mb-4">
+                        <div className="text-center mb-6 sm:mb-8 md:mb-12 lg:mb-16">
+                            <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-bold tracking-tight mb-2 sm:mb-3 md:mb-4">
                                 Síguenos en Instagram
                             </h2>
                             <a 
                                 href="https://www.instagram.com/kronus.indumentaria/"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-2 text-gray-400 hover:text-white transition-colors text-xs sm:text-sm md:text-base"
+                                className="inline-flex items-center gap-1.5 sm:gap-2 text-gray-400 hover:text-white transition-colors text-[10px] sm:text-xs md:text-sm lg:text-base"
                             >
                                 @kronus.indumentaria
                                 <InstagramIcon />
                             </a>
                         </div>
                         
-                        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2 sm:gap-3 md:gap-4">
+                        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-1.5 sm:gap-2 md:gap-3 lg:gap-4">
                             {images.map((image, index) => (
                                 <a
                                     key={index}
                                     href="https://www.instagram.com/kronus.indumentaria/"
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="aspect-square rounded-lg sm:rounded-xl md:rounded-2xl overflow-hidden card-lift group"
+                                    className="aspect-square rounded-md sm:rounded-lg md:rounded-xl lg:rounded-2xl overflow-hidden card-lift group"
                                 >
                                     <div className="img-zoom-container w-full h-full">
-                                        <img 
-                                            src={image} 
-                                            alt="Instagram"
-                                            loading="lazy"
-                                            className="w-full h-full object-cover"
-                                        />
+                                        <img src={image} alt="Instagram" loading="lazy" className="w-full h-full object-cover" />
                                     </div>
                                     <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                                         <InstagramIcon />
@@ -1121,71 +1169,47 @@
         // Location & Contact
         const LocationContact = () => {
             return (
-                <section id="contact" className="py-12 sm:py-16 md:py-20 lg:py-24 px-3 sm:px-4 md:px-6 lg:px-8">
+                <section id="contact" className="py-8 sm:py-12 md:py-16 lg:py-20 xl:py-24 px-2 sm:px-3 md:px-4 lg:px-6 xl:px-8">
                     <div className="max-w-7xl mx-auto">
-                        <div className="text-center mb-8 sm:mb-12 md:mb-16">
-                            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight mb-3 sm:mb-4">
+                        <div className="text-center mb-6 sm:mb-8 md:mb-12 lg:mb-16">
+                            <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-bold tracking-tight mb-2 sm:mb-3 md:mb-4">
                                 Visítanos
                             </h2>
-                            <p className="text-gray-400 max-w-2xl mx-auto text-xs sm:text-sm md:text-base">
+                            <p className="text-gray-400 max-w-2xl mx-auto text-[10px] sm:text-xs md:text-sm lg:text-base">
                                 Estamos en el corazón de Apóstoles, Misiones.
                             </p>
                         </div>
                         
-                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 md:gap-8">
-                            {/* Map */}
-                            <div className="rounded-xl sm:rounded-2xl lg:rounded-3xl overflow-hidden h-[250px] sm:h-[300px] md:h-[400px] lg:h-auto">
-                                <iframe 
-                                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3404.123456789!2d-55.723456!3d-27.823456!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjfCsDQ5JzI0LjQiUyA1NcKwNDMnMjQuNCJX!5e0!3m2!1ses!2sar!4v1234567890"
-                                    width="100%"
-                                    height="100%"
-                                    style={{ border: 0, filter: 'grayscale(100%) invert(92%) contrast(83%)' }}
-                                    allowFullScreen=""
-                                    loading="lazy"
-                                    referrerPolicy="no-referrer-when-downgrade"
-                                ></iframe>
+                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 sm:gap-4 md:gap-6 lg:gap-8">
+                            <div className="rounded-lg sm:rounded-xl md:rounded-2xl lg:rounded-3xl overflow-hidden h-[200px] sm:h-[250px] md:h-[300px] lg:h-auto">
+                                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3404.123456789!2d-55.723456!3d-27.823456!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjfCsDQ5JzI0LjQiUyA1NcKwNDMnMjQuNCJX!5e0!3m2!1ses!2sar!4v1234567890" width="100%" height="100%" style={{ border: 0, filter: 'grayscale(100%) invert(92%) contrast(83%)' }} allowFullScreen="" loading="lazy" referrerPolicy="no-referrer-when-downgrade"></iframe>
                             </div>
-                            
-                            {/* Contact Info */}
-                            <div className="glass rounded-xl sm:rounded-2xl lg:rounded-3xl p-4 sm:p-6 md:p-8 lg:p-12 flex flex-col justify-center">
-                                <div className="space-y-4 sm:space-y-6 md:space-y-8">
-                                    <div className="flex gap-2 sm:gap-3 md:gap-4">
-                                        <div className="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 rounded-full bg-white/10 flex items-center justify-center flex-shrink-0">
-                                            <MapPinIcon />
-                                        </div>
+                            <div className="glass rounded-lg sm:rounded-xl md:rounded-2xl lg:rounded-3xl p-3 sm:p-4 md:p-6 lg:p-8 xl:p-12 flex flex-col justify-center">
+                                <div className="space-y-3 sm:space-y-4 md:space-y-6 lg:space-y-8">
+                                    <div className="flex gap-1.5 sm:gap-2 md:gap-3 lg:gap-4">
+                                        <div className="w-6 h-6 sm:w-8 sm:h-8 md:w-10 md:h-10 lg:w-12 lg:h-12 rounded-full bg-white/10 flex items-center justify-center flex-shrink-0"><MapPinIcon /></div>
                                         <div>
-                                            <h3 className="font-semibold text-sm sm:text-base md:text-lg mb-1">Dirección</h3>
-                                            <p className="text-gray-400 text-xs sm:text-sm md:text-base">Belgrano 1363, N3350<br />Apóstoles, Misiones, Argentina</p>
+                                            <h3 className="font-semibold text-xs sm:text-sm md:text-base lg:text-lg mb-0.5 sm:mb-1">Dirección</h3>
+                                            <p className="text-gray-400 text-[10px] sm:text-xs md:text-sm lg:text-base">Belgrano 1363, N3350<br />Apóstoles, Misiones, Argentina</p>
                                         </div>
                                     </div>
-                                    
-                                    <div className="flex gap-2 sm:gap-3 md:gap-4">
-                                        <div className="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 rounded-full bg-white/10 flex items-center justify-center flex-shrink-0">
-                                            <PhoneIcon />
-                                        </div>
+                                    <div className="flex gap-1.5 sm:gap-2 md:gap-3 lg:gap-4">
+                                        <div className="w-6 h-6 sm:w-8 sm:h-8 md:w-10 md:h-10 lg:w-12 lg:h-12 rounded-full bg-white/10 flex items-center justify-center flex-shrink-0"><PhoneIcon /></div>
                                         <div>
-                                            <h3 className="font-semibold text-sm sm:text-base md:text-lg mb-1">Teléfono</h3>
+                                            <h3 className="font-semibold text-xs sm:text-sm md:text-base lg:text-lg mb-0.5 sm:mb-1">Teléfono</h3>
                                             <p className="text-gray-400 text-xs sm:text-sm md:text-base">+54 3758 52-4401</p>
                                         </div>
                                     </div>
                                     
-                                    <div className="flex gap-2 sm:gap-3 md:gap-4">
-                                        <div className="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 rounded-full bg-white/10 flex items-center justify-center flex-shrink-0">
-                                            <ClockIcon />
-                                        </div>
+                                    <div className="flex gap-1.5 sm:gap-2 md:gap-3 lg:gap-4">
+                                        <div className="w-6 h-6 sm:w-8 sm:h-8 md:w-10 md:h-10 lg:w-12 lg:h-12 rounded-full bg-white/10 flex items-center justify-center flex-shrink-0"><ClockIcon /></div>
                                         <div>
-                                            <h3 className="font-semibold text-sm sm:text-base md:text-lg mb-1">Horario</h3>
-                                            <p className="text-gray-400 text-xs sm:text-sm md:text-base">Lunes a Viernes: 9:00 - 20:00<br />Sábados: 9:00 - 18:00</p>
+                                            <h3 className="font-semibold text-xs sm:text-sm md:text-base lg:text-lg mb-0.5 sm:mb-1">Horario</h3>
+                                            <p className="text-gray-400 text-[10px] sm:text-xs md:text-sm lg:text-base">Lunes a Viernes: 9:00 - 20:00<br />Sábados: 9:00 - 18:00</p>
                                         </div>
                                     </div>
                                 </div>
-                                
-                                <a 
-                                    href="https://wa.me/543758524401"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="btn-premium mt-4 sm:mt-6 md:mt-8 w-full py-2.5 sm:py-3 md:py-4 bg-green-600 hover:bg-green-700 rounded-full font-medium text-center flex items-center justify-center gap-2 text-xs sm:text-sm md:text-base"
-                                >
+                                <a href="https://wa.me/543758524401" target="_blank" rel="noopener noreferrer" className="btn-premium mt-3 sm:mt-4 md:mt-6 lg:mt-8 w-full py-2 sm:py-2.5 md:py-3 lg:py-4 bg-green-600 hover:bg-green-700 rounded-full font-medium text-center flex items-center justify-center gap-1.5 sm:gap-2 text-[10px] sm:text-xs md:text-sm lg:text-base">
                                     Contactar por WhatsApp
                                     <ArrowRightIcon />
                                 </a>
@@ -1199,61 +1223,45 @@
         // Footer
         const Footer = () => {
             return (
-                <footer className="py-8 sm:py-12 md:py-16 px-3 sm:px-4 md:px-6 lg:px-8 border-t border-white/10">
+                <footer className="py-6 sm:py-8 md:py-12 lg:py-16 px-2 sm:px-3 md:px-4 lg:px-6 xl:px-8 border-t border-white/10">
                     <div className="max-w-7xl mx-auto">
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 md:gap-12 mb-6 sm:mb-8 md:mb-12">
-                            {/* Brand */}
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 md:gap-8 lg:gap-12 mb-4 sm:mb-6 md:mb-8 lg:mb-12">
                             <div className="md:col-span-2 lg:col-span-1">
-                                <h3 className="text-xl sm:text-2xl md:text-3xl font-bold tracking-tighter mb-2 sm:mb-3 md:mb-4">KRONUS</h3>
-                                <p className="text-gray-400 max-w-md mb-3 sm:mb-4 md:mb-6 text-xs sm:text-sm md:text-base">
+                                <h3 className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-bold tracking-tighter mb-1.5 sm:mb-2 md:mb-3 lg:mb-4">KRONUS</h3>
+                                <p className="text-gray-400 max-w-md mb-2 sm:mb-3 md:mb-4 lg:mb-6 text-[10px] sm:text-xs md:text-sm lg:text-base">
                                     Moda con presencia. Elevando el estilo urbano desde Apóstoles, Misiones.
                                 </p>
-                                <div className="flex gap-2 sm:gap-3 md:gap-4">
-                                    <a 
-                                        href="https://www.instagram.com/kronus.indumentaria/"
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="w-8 h-8 sm:w-9 sm:h-9 md:w-10 md:h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors"
-                                    >
+                                <div className="flex gap-1.5 sm:gap-2 md:gap-3 lg:gap-4">
+                                    <a href="https://www.instagram.com/kronus.indumentaria/" target="_blank" rel="noopener noreferrer" className="w-7 h-7 sm:w-8 sm:h-8 md:w-9 md:h-9 lg:w-10 lg:h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors">
                                         <InstagramIcon />
                                     </a>
-                                    <a 
-                                        href="https://wa.me/543758524401"
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="w-8 h-8 sm:w-9 sm:h-9 md:w-10 md:h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors"
-                                    >
-                                        <svg className="w-3.5 h-3.5 sm:w-4 sm:h-4 md:w-5 md:h-5" fill="currentColor" viewBox="0 0 24 24">
+                                    <a href="https://wa.me/543758524401" target="_blank" rel="noopener noreferrer" className="w-7 h-7 sm:w-8 sm:h-8 md:w-9 md:h-9 lg:w-10 lg:h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors">
+                                        <svg className="w-3 h-3 sm:w-3.5 sm:h-3.5 md:w-4 md:h-4 lg:w-5 lg:h-5" fill="currentColor" viewBox="0 0 24 24">
                                             <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
                                         </svg>
                                     </a>
                                 </div>
                             </div>
-                            
-                            {/* Navigation */}
                             <div>
-                                <h4 className="font-semibold mb-3 sm:mb-4 text-sm sm:text-base">Navegación</h4>
-                                <ul className="space-y-1.5 sm:space-y-2">
-                                    <li><a href="#hero" className="text-gray-400 hover:text-white transition-colors text-xs sm:text-sm">Inicio</a></li>
-                                    <li><a href="#collections" className="text-gray-400 hover:text-white transition-colors text-xs sm:text-sm">Colecciones</a></li>
-                                    <li><a href="#products" className="text-gray-400 hover:text-white transition-colors text-xs sm:text-sm">Productos</a></li>
-                                    <li><a href="#contact" className="text-gray-400 hover:text-white transition-colors text-xs sm:text-sm">Contacto</a></li>
+                                <h4 className="font-semibold mb-2 sm:mb-3 md:mb-4 text-xs sm:text-sm md:text-base">Navegación</h4>
+                                <ul className="space-y-1 sm:space-y-1.5 md:space-y-2">
+                                    <li><a href="#hero" className="text-gray-400 hover:text-white transition-colors text-[10px] sm:text-xs md:text-sm">Inicio</a></li>
+                                    <li><a href="#collections" className="text-gray-400 hover:text-white transition-colors text-[10px] sm:text-xs md:text-sm">Colecciones</a></li>
+                                    <li><a href="#products" className="text-gray-400 hover:text-white transition-colors text-[10px] sm:text-xs md:text-sm">Productos</a></li>
+                                    <li><a href="#contact" className="text-gray-400 hover:text-white transition-colors text-[10px] sm:text-xs md:text-sm">Contacto</a></li>
                                 </ul>
                             </div>
-                            
-                            {/* Contact */}
                             <div>
-                                <h4 className="font-semibold mb-3 sm:mb-4 text-sm sm:text-base">Contacto</h4>
-                                <ul className="space-y-1.5 sm:space-y-2 text-gray-400 text-xs sm:text-sm">
+                                <h4 className="font-semibold mb-2 sm:mb-3 md:mb-4 text-xs sm:text-sm md:text-base">Contacto</h4>
+                                <ul className="space-y-1 sm:space-y-1.5 md:space-y-2 text-gray-400 text-[10px] sm:text-xs md:text-sm">
                                     <li>Belgrano 1363</li>
                                     <li>N3350 Apóstoles, Misiones</li>
                                     <li>+54 3758 52-4401</li>
                                 </ul>
                             </div>
                         </div>
-                        
-                        <div className="pt-6 sm:pt-8 border-t border-white/10 text-center text-gray-400">
-                            <p className="text-xs sm:text-sm">&copy; 2026 KRONUS. Todos los derechos reservados.</p>
+                        <div className="pt-4 sm:pt-6 md:pt-8 border-t border-white/10 text-center text-gray-400">
+                            <p className="text-[10px] sm:text-xs md:text-sm">&copy; 2026 KRONUS. Todos los derechos reservados.</p>
                         </div>
                     </div>
                 </footer>
@@ -1263,17 +1271,36 @@
         // Floating WhatsApp Button
         const FloatingWhatsApp = () => {
             return (
-                <a 
-                    href="https://wa.me/543758524401"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="fixed bottom-4 sm:bottom-6 right-4 sm:right-6 w-12 h-12 sm:w-14 sm:h-14 bg-green-600 rounded-full flex items-center justify-center shadow-2xl hover:bg-green-700 transition-colors z-50 btn-premium"
-                >
-                    <svg className="w-6 h-6 sm:w-7 sm:h-7" fill="currentColor" viewBox="0 0 24 24">
+                <a href="https://wa.me/543758524401" target="_blank" rel="noopener noreferrer" className="fixed bottom-3 sm:bottom-4 md:bottom-6 right-3 sm:right-4 md:right-6 w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 bg-green-600 rounded-full flex items-center justify-center shadow-2xl hover:bg-green-700 transition-colors z-50 btn-premium">
+                    <svg className="w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7" fill="currentColor" viewBox="0 0 24 24">
                         <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
                     </svg>
                 </a>
             );
+        };
+        
+        // Scroll Reveal Hook
+        const useScrollReveal = () => {
+            useEffect(() => {
+                const revealElements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale');
+                
+                const revealOnScroll = () => {
+                    const windowHeight = window.innerHeight;
+                    const elementVisible = 150;
+                    
+                    revealElements.forEach((element) => {
+                        const elementTop = element.getBoundingClientRect().top;
+                        if (elementTop < windowHeight - elementVisible) {
+                            element.classList.add('active');
+                        }
+                    });
+                };
+                
+                window.addEventListener('scroll', revealOnScroll);
+                revealOnScroll(); // Initial check
+                
+                return () => window.removeEventListener('scroll', revealOnScroll);
+            }, []);
         };
         
         // Main App
@@ -1288,6 +1315,8 @@
             
             const cartCount = cart.reduce((total, item) => total + item.quantity, 0);
             const wishlistCount = wishlist.length;
+            
+            useScrollReveal();
             
             useEffect(() => {
                 localStorage.setItem('kronus-wishlist', JSON.stringify(wishlist));

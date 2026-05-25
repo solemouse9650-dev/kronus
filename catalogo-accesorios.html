@@ -2,7 +2,11 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="theme-color" content="#0a0a0a">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <title>KRONUS - Catálogo Accesorios</title>
     <meta name="description" content="KRONUS - Catálogo de accesorios. Moda con presencia.">
     
@@ -191,6 +195,96 @@
         
         .btn-premium:hover::before {
             left: 100%;
+        }
+
+        /* Responsive hardening (sin cambiar el diseño) */
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        img, video, iframe {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Mejorar manejo de touch en móviles */
+        * {
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+
+        /* Prevenir selección de texto accidental en elementos interactivos */
+        button, a, input, select, textarea {
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        input, select, textarea {
+            -webkit-user-select: text;
+            user-select: text;
+        }
+
+        /* Evita desbordes por textos largos */
+        .break-anywhere {
+            overflow-wrap: anywhere;
+            word-break: break-word;
+        }
+
+        /* Reduce luces/gradientes en pantallas muy chicas para evitar overflow */
+        @media (max-width: 420px) {
+            .gradient-light-1 {
+                width: 280px;
+                height: 280px;
+            }
+            .gradient-light-2 {
+                width: 240px;
+                height: 240px;
+            }
+        }
+
+        /* Optimización para pantallas muy pequeñas */
+        @media (max-width: 360px) {
+            .gradient-light-1,
+            .gradient-light-2 {
+                width: 200px;
+                height: 200px;
+            }
+        }
+
+        /* Prevenir zoom accidental en iOS */
+        input, select, textarea, button {
+            font-size: 16px;
+        }
+
+        @media (max-width: 420px) {
+            input, select, textarea, button {
+                font-size: 14px;
+            }
+        }
+
+        /* Safe areas para iPhone X y superiores */
+        @supports (padding: max(0px)) {
+            body {
+                padding-left: max(0px, env(safe-area-inset-left));
+                padding-right: max(0px, env(safe-area-inset-right));
+            }
+        }
+
+        /* Mejorar manejo de modales en pantallas pequeñas */
+        @media (max-width: 640px) {
+            .fixed.inset-0 {
+                padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+            }
+        }
+
+        /* Optimización para tablets */
+        @media (min-width: 768px) and (max-width: 1024px) {
+            html {
+                font-size: 15px;
+            }
         }
     </style>
 </head>
